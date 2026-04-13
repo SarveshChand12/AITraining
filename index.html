@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Workshop – Practical AI Skills for First-Year Students</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:   #0B2545;
+    --mid:    #1B4F8A;
+    --sky:    #2E86C1;
+    --teal:   #148F77;
+    --gold:   #E8A020;
+    --gold-lt:#FFF3CD;
+    --red-lt: #FDEDEC;
+    --red:    #C0392B;
+    --green:  #1E8449;
+    --green-lt:#EAFAF1;
+    --bg:     #F4F7FB;
+    --white:  #FFFFFF;
+    --text:   #1C2833;
+    --muted:  #6C7A89;
+    --border: #D5DBE1;
+    --shadow: 0 4px 24px rgba(11,37,69,.10);
+    --radius: 14px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--mid) 60%, var(--sky) 100%);
+    color: white;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -80px;
+    width: 340px; height: 340px;
+    background: rgba(255,255,255,.05);
+    border-radius: 50%;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 10%;
+    width: 200px; height: 200px;
+    background: rgba(232,160,32,.10);
+    border-radius: 50%;
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 32px 36px;
+    position: relative;
+    z-index: 1;
+  }
+  .workshop-label {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 46px);
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  header p {
+    font-size: 15px;
+    opacity: .80;
+    max-width: 600px;
+    line-height: 1.6;
+  }
+  .header-meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  .meta-pill {
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 30px;
+    padding: 6px 18px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* ── TOOLS BANNER ── */
+  .tools-bar {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .tools-bar-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+  .tool-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 30px;
+    padding: 7px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    text-decoration: none;
+    transition: all .18s;
+  }
+  .tool-link:hover {
+    background: var(--navy);
+    color: white;
+    border-color: var(--navy);
+    transform: translateY(-1px);
+  }
+  .tool-link .ticon { font-size: 17px; }
+
+  /* ── NAV TABS ── */
+  .tab-nav {
+    background: var(--white);
+    border-bottom: 2px solid var(--border);
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .tab-nav::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 16px 22px 14px;
+    border: none;
+    border-bottom: 3px solid transparent;
+    background: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+    transition: all .18s;
+    min-width: 110px;
+  }
+  .tab-btn .num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .18s;
+    margin-bottom: 2px;
+  }
+  .tab-btn:hover { color: var(--sky); }
+  .tab-btn:hover .num { background: #D6EAF8; color: var(--sky); }
+  .tab-btn.active { color: var(--navy); border-bottom-color: var(--gold); }
+  .tab-btn.active .num { background: var(--gold); color: var(--navy); }
+  .tab-btn.overview-tab { border-bottom-color: transparent; }
+  .tab-btn.overview-tab.active { border-bottom-color: var(--navy); }
+  .tab-btn.overview-tab.active .num { background: var(--navy); color: white; }
+
+  /* ── MAIN CONTENT ── */
+  .main { max-width: 1100px; margin: 0 auto; padding: 36px 24px 60px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .card-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .icon-blue  { background: #D6EAF8; }
+  .icon-gold  { background: var(--gold-lt); }
+  .icon-green { background: var(--green-lt); }
+  .icon-red   { background: var(--red-lt); }
+  .icon-teal  { background: #D1F2EB; }
+  .card h2 { font-size: 18px; font-weight: 700; color: var(--navy); }
+  .card h3 { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 10px; }
+  .card p  { font-size: 14px; line-height: 1.65; color: #2C3E50; }
+
+  /* ── MODULE BANNER ── */
+  .mod-banner {
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 28px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    position: relative;
+    overflow: hidden;
+  }
+  .mod-banner::after {
+    content: attr(data-emoji);
+    position: absolute;
+    right: 24px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 64px;
+    opacity: .15;
+  }
+  .mod-banner.blue  { background: linear-gradient(135deg, var(--navy), var(--mid)); color: white; }
+  .mod-banner.teal  { background: linear-gradient(135deg, #0E6655, var(--teal)); color: white; }
+  .mod-banner.gold  { background: linear-gradient(135deg, #784212, #D68910); color: white; }
+  .mod-banner.red   { background: linear-gradient(135deg, #922B21, #E74C3C); color: white; }
+  .mod-banner.purple{ background: linear-gradient(135deg, #4A235A, #8E44AD); color: white; }
+  .mod-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: .75;
+    margin-bottom: 4px;
+  }
+  .mod-banner h1 { font-size: 22px; font-weight: 700; line-height: 1.2; }
+  .mod-duration {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    background: rgba(255,255,255,.18);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* ── STEP TABLE ── */
+  .step-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  .step-table thead th {
+    background: var(--navy);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    text-align: left;
+  }
+  .step-table thead th:first-child { border-radius: 10px 0 0 0; }
+  .step-table thead th:last-child  { border-radius: 0 10px 0 0; }
+  .step-table tbody tr:nth-child(even) { background: var(--bg); }
+  .step-table tbody td {
+    padding: 13px 16px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.55;
+  }
+  .time-cell {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--sky);
+    white-space: nowrap;
+    min-width: 90px;
+  }
+  .who-badge {
+    display: inline-block;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    padding: 2px 10px;
+    margin-bottom: 5px;
+  }
+  .fac { background: #D6EAF8; color: var(--navy); }
+  .stu { background: #D1F2EB; color: #0B6B54; }
+  .both { background: var(--gold-lt); color: #7D4E00; }
+
+  /* ── PROMPT BOXES ── */
+  .prompt-box {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--navy);
+    position: relative;
+    margin: 10px 0;
+  }
+  .prompt-box .copy-btn {
+    position: absolute;
+    top: 10px; right: 10px;
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background .15s;
+  }
+  .prompt-box .copy-btn:hover { background: var(--sky); }
+  .prompt-box .copy-btn.copied { background: var(--teal); }
+  .prompt-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  /* ── COMPARE ── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 10px 0;
+  }
+  @media(max-width: 600px) { .compare-grid { grid-template-columns: 1fr; } }
+  .weak-box, .strong-box {
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    font-style: italic;
+  }
+  .weak-box { background: var(--red-lt); border: 1.5px solid #F5B7B1; color: var(--red); }
+  .strong-box { background: var(--green-lt); border: 1.5px solid #A9DFBF; color: var(--green); }
+  .cmp-label {
+    font-style: normal;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  /* ── INFO BOXES ── */
+  .info-box {
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin: 14px 0;
+    display: flex;
+    gap: 14px;
+  }
+  .info-box .info-icon { font-size: 22px; flex-shrink: 0; }
+  .info-box p { font-size: 13.5px; line-height: 1.6; }
+  .tip-box   { background: var(--gold-lt); border: 1.5px solid #F0C060; }
+  .warn-box  { background: var(--red-lt);  border: 1.5px solid #F5B7B1; }
+  .fact-box  { background: #D6EAF8;        border: 1.5px solid #AED6F1; }
+  .green-box { background: var(--green-lt);border: 1.5px solid #A9DFBF; }
+
+  /* ── TOOL BUTTONS IN MODULE ── */
+  .tool-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 14px 0;
+  }
+  .tool-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--navy);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all .18s;
+  }
+  .tool-btn:hover { background: var(--sky); transform: translateY(-2px); }
+  .tool-btn.secondary {
+    background: var(--bg);
+    color: var(--navy);
+    border: 1.5px solid var(--border);
+  }
+  .tool-btn.secondary:hover { background: var(--navy); color: white; }
+
+  /* ── PRCE TABLE ── */
+  .prce-grid {
+    display: grid;
+    grid-template-columns: auto 1fr 2fr;
+    gap: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+    margin: 12px 0;
+  }
+  .prce-letter {
+    background: var(--navy);
+    color: var(--gold);
+    font-size: 22px;
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+    display: flex; align-items: center; justify-content: center;
+    padding: 18px 22px;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+  }
+  .prce-name {
+    background: #EBF5FB;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--navy);
+    display: flex; align-items: center;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+  }
+  .prce-desc {
+    background: white;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text);
+    display: flex; align-items: center;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+  }
+  .prce-grid > *:nth-last-child(-n+3) { border-bottom: none; }
+
+  /* ── 3 STEP ── */
+  .three-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 14px 0;
+  }
+  @media(max-width: 640px) { .three-steps { grid-template-columns: 1fr; } }
+  .step-card {
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    padding: 18px 16px;
+    background: white;
+  }
+  .step-num {
+    width: 32px; height: 32px;
+    background: var(--navy);
+    color: white;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 10px;
+  }
+  .step-card h4 { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .step-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* ── OVERVIEW ── */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .overview-card {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    cursor: pointer;
+    transition: all .2s;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .overview-card:hover { border-color: var(--gold); transform: translateY(-3px); box-shadow: 0 8px 28px rgba(11,37,69,.12); }
+  .overview-card .oc-emoji { font-size: 32px; display: block; margin-bottom: 10px; }
+  .overview-card .oc-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+  .overview-card .oc-title { font-size: 14px; font-weight: 700; color: var(--navy); margin: 6px 0 4px; }
+  .overview-card .oc-time { font-size: 12px; color: var(--teal); font-weight: 600; }
+
+  /* ── FACILITATOR CHECKLIST ── */
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before {
+    content: '☐';
+    font-size: 18px;
+    flex-shrink: 0;
+    color: var(--sky);
+    margin-top: -1px;
+  }
+
+  /* ── TOPIC READY BOX ── */
+  .topic-ready {
+    background: linear-gradient(135deg, #0B2545, #1B4F8A);
+    border-radius: 12px;
+    padding: 22px 24px;
+    color: white;
+    margin: 14px 0;
+  }
+  .topic-ready .tr-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .topic-ready .tr-topic {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .topic-ready .tr-note { font-size: 13px; opacity: .75; }
+  .copy-topic-btn {
+    margin-top: 14px;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    border-radius: 8px;
+    padding: 9px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: opacity .15s;
+  }
+  .copy-topic-btn:hover { opacity: .85; }
+
+  /* ── SCROLL-IN ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .tab-panel.active > * { animation: fadeUp .28s ease both; }
+  .tab-panel.active > *:nth-child(2) { animation-delay: .05s; }
+  .tab-panel.active > *:nth-child(3) { animation-delay: .10s; }
+  .tab-panel.active > *:nth-child(4) { animation-delay: .15s; }
+  .tab-panel.active > *:nth-child(5) { animation-delay: .20s; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  hr.divider { border: none; border-top: 1px solid var(--border); margin: 6px 0 18px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <span class="workshop-label">🎓 AI Workshop</span>
+    <h1>Practical AI Skills<br>for First-Year Students</h1>
+    <p>A hands-on, 60-minute workshop guide for facilitators and students. Follow each module step by step.</p>
+    <div class="header-meta">
+      <span class="meta-pill">⏱ 60 Minutes Total</span>
+      <span class="meta-pill">📚 5 Modules</span>
+      <span class="meta-pill">💻 Hands-On Practice</span>
+      <span class="meta-pill">🔗 Moodle Compatible</span>
+    </div>
+  </div>
+</header>
+
+<!-- TOOL LINKS BAR -->
+<div class="tools-bar">
+  <span class="tools-label">🔗 Open These Tools Now:</span>
+  <a href="https://www.canva.com/ai-image-generator/" target="_blank" class="tool-link"><span class="ticon">🎨</span> Canva AI</a>
+  <a href="https://gamma.app" target="_blank" class="tool-link"><span class="ticon">⚡</span> Gamma.app</a>
+  <a href="https://chatgpt.com" target="_blank" class="tool-link"><span class="ticon">🤖</span> ChatGPT</a>
+  <a href="https://gemini.google.com" target="_blank" class="tool-link"><span class="ticon">✨</span> Google Gemini</a>
+</div>
+
+<!-- TAB NAV -->
+<div style="background:white; border-bottom:2px solid var(--border);">
+  <div class="tab-nav">
+    <button class="tab-btn overview-tab active" onclick="switchTab('overview', this)">
+      <span class="num">🏠</span>Overview
+    </button>
+    <button class="tab-btn" onclick="switchTab('mod1', this)">
+      <span class="num">1</span>Presentations
+    </button>
+    <button class="tab-btn" onclick="switchTab('mod2', this)">
+      <span class="num">2</span>Prompting
+    </button>
+    <button class="tab-btn" onclick="switchTab('mod3', this)">
+      <span class="num">3</span>Summarising
+    </button>
+    <button class="tab-btn" onclick="switchTab('mod4', this)">
+      <span class="num">4</span>Assignments
+    </button>
+    <button class="tab-btn" onclick="switchTab('mod5', this)">
+      <span class="num">5</span>Getting Started
+    </button>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- ══════════════════════════════════════════════
+       OVERVIEW
+  ═══════════════════════════════════════════════ -->
+  <div id="overview" class="tab-panel active">
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-blue">🗺️</div>
+        <div><h2>Workshop Overview</h2></div>
+      </div>
+      <p>This workshop covers five practical AI skills every first-year student can use straight away. Click any module below to jump directly to the guide.</p>
+    </div>
+
+    <div class="overview-grid">
+      <a class="overview-card" onclick="switchTab('mod1', document.querySelectorAll('.tab-btn')[1])">
+        <span class="oc-emoji">🎨</span>
+        <div class="oc-label">Module 1 · 10 min</div>
+        <div class="oc-title">Creating Presentations with AI</div>
+        <div class="oc-time">Canva AI · Gamma.app</div>
+      </a>
+      <a class="overview-card" onclick="switchTab('mod2', document.querySelectorAll('.tab-btn')[2])">
+        <span class="oc-emoji">✍️</span>
+        <div class="oc-label">Module 2 · 15 min</div>
+        <div class="oc-title">Writing Effective Prompts</div>
+        <div class="oc-time">ChatGPT · Gemini</div>
+      </a>
+      <a class="overview-card" onclick="switchTab('mod3', document.querySelectorAll('.tab-btn')[3])">
+        <span class="oc-emoji">📄</span>
+        <div class="oc-label">Module 3 · 10 min</div>
+        <div class="oc-title">Summarising Notes & Readings</div>
+        <div class="oc-time">ChatGPT · Gemini</div>
+      </a>
+      <a class="overview-card" onclick="switchTab('mod4', document.querySelectorAll('.tab-btn')[4])">
+        <span class="oc-emoji">📝</span>
+        <div class="oc-label">Module 4 · 12 min</div>
+        <div class="oc-title">Improving Assignments</div>
+        <div class="oc-time">ChatGPT · Gemini</div>
+      </a>
+      <a class="overview-card" onclick="switchTab('mod5', document.querySelectorAll('.tab-btn')[5])">
+        <span class="oc-emoji">🚀</span>
+        <div class="oc-label">Module 5 · 10 min</div>
+        <div class="oc-title">Getting Started on Assignments</div>
+        <div class="oc-time">ChatGPT · Gemini</div>
+      </a>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-gold">📋</div>
+        <div><h2>Facilitator Preparation Checklist</h2></div>
+      </div>
+      <ul class="checklist">
+        <li>Ensure all devices have browser access to <strong>Canva</strong>, <strong>Gamma.app</strong>, <strong>ChatGPT</strong>, and <strong>Google Gemini</strong>.</li>
+        <li>Log into ChatGPT or Gemini and test that responses load correctly on the classroom Wi-Fi.</li>
+        <li>Open Canva AI's presentation generator and run through the Module 1 demo topic at least once the day before.</li>
+        <li>Have a sample 3-paragraph lecture reading ready (printed or shared digitally) for Module 3.</li>
+        <li>Prepare 2–3 sample assignment questions for students who don't have their own during Module 5.</li>
+        <li>Display this page on the projector so students can read steps and click prompts during each activity.</li>
+        <li>Remind students of your institution's <strong>academic integrity and AI use policy</strong> before beginning Module 4.</li>
+      </ul>
+    </div>
+
+    <div class="info-box fact-box">
+      <span class="info-icon">💡</span>
+      <p><strong>How to use this guide:</strong> Each module tab contains a step-by-step activity table, ready-to-use prompts with a one-click copy button, and tips for both facilitators and students. Clickable tool links open directly in a new tab.</p>
+    </div>
+
+  </div><!-- /overview -->
+
+
+  <!-- ══════════════════════════════════════════════
+       MODULE 1 – PRESENTATIONS
+  ═══════════════════════════════════════════════ -->
+  <div id="mod1" class="tab-panel">
+
+    <div class="mod-banner blue" data-emoji="🎨">
+      <div>
+        <div class="mod-num">Module 1 of 5</div>
+        <h1>Creating Presentations with AI</h1>
+        <span class="mod-duration">⏱ 10 minutes</span>
+      </div>
+    </div>
+
+    <!-- What Students Will Learn -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-blue">🎯</div>
+        <div><h2>What Students Will Learn</h2></div>
+      </div>
+      <p>Students will discover how AI tools like <strong>Canva AI</strong> and <strong>Gamma.app</strong> can generate a complete, professional slide deck in under two minutes — automatically creating slides, structuring content, and suggesting visuals. This saves hours of design time and gives students a polished starting point they can then personalise.</p>
+      <div class="info-box green-box" style="margin-top:16px;">
+        <span class="info-icon">✅</span>
+        <p>By the end of this module, students will be able to generate a 5-slide AI presentation on any topic and know how to customise it to make it their own.</p>
+      </div>
+    </div>
+
+    <!-- FACILITATOR: Topic Ready -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-gold">🎤</div>
+        <div><h2>Facilitator Demo Topic — Ready to Use</h2></div>
+      </div>
+      <p style="margin-bottom:14px;">Use this topic for your live demo in Step 1. It is intentionally broad, visually interesting, and immediately relatable to first-year students.</p>
+      <div class="topic-ready">
+        <div class="tr-label">📌 Paste this topic into Canva AI or Gamma.app</div>
+        <div class="tr-topic">The Impact of Social Media on University Students</div>
+        <div class="tr-note">A relatable topic — the AI will generate eye-catching slides, statistics, and visuals automatically.</div>
+        <button class="copy-topic-btn" onclick="copyText('The Impact of Social Media on University Students', this)">📋 Copy Topic</button>
+      </div>
+      <div class="info-box tip-box" style="margin-top:14px;">
+        <span class="info-icon">💡</span>
+        <p><strong>Alternative topics to have ready:</strong> "Climate Change and Our Future", "The Benefits of Exercise for Students", "How to Manage University Stress". Any of these work equally well if students have seen the first one.</p>
+      </div>
+    </div>
+
+    <!-- Open Tools -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-blue">🔗</div>
+        <div><h2>Open Your Presentation Tool</h2></div>
+      </div>
+      <p style="margin-bottom:14px;">Click to open the AI presentation tool. Both facilitator and students should have one of these open before starting.</p>
+      <div class="tool-buttons">
+        <a href="https://www.canva.com/create/presentations/" target="_blank" class="tool-btn">🎨 Open Canva AI Presentations</a>
+        <a href="https://gamma.app" target="_blank" class="tool-btn secondary">⚡ Open Gamma.app</a>
+      </div>
+      <p style="font-size:13px; color:var(--muted); margin-top:10px;">💡 <em>Canva: Click "Create a design" → "Presentation" → use the AI generator. Gamma: Click "New" → "Generate" → type your topic.</em></p>
+    </div>
+
+    <!-- Step by Step -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-blue">📋</div>
+        <div><h2>Step-by-Step Activity</h2></div>
+      </div>
+      <table class="step-table">
+        <thead>
+          <tr>
+            <th style="width:90px">Time</th>
+            <th style="width:70px">Who</th>
+            <th>What to Do</th>
+            <th style="width:160px">Tool</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="time-cell">0:00 – 1:00</td>
+            <td><span class="who-badge fac">Facilitator</span></td>
+            <td>Open <strong>Canva AI Presentations</strong> on the projector. Type or paste the demo topic: <em>"The Impact of Social Media on University Students"</em> into the AI generator. Show the class how the tool builds slides automatically — layout, headings, images, and content all appear within seconds.</td>
+            <td><a href="https://www.canva.com/create/presentations/" target="_blank" class="tool-btn" style="font-size:12px; padding:6px 12px;">🎨 Canva AI</a></td>
+          </tr>
+          <tr>
+            <td class="time-cell">1:00 – 2:00</td>
+            <td><span class="who-badge stu">Students</span></td>
+            <td>Open either <strong>Canva AI</strong> or <strong>Gamma.app</strong> on your own device. Choose a topic from your current coursework — or use any topic you are interested in. Type it into the AI generator.</td>
+            <td>
+              <a href="https://www.canva.com/create/presentations/" target="_blank" class="tool-btn" style="font-size:12px; padding:6px 12px; margin-bottom:4px; display:inline-block;">🎨 Canva</a>
+              <a href="https://gamma.app" target="_blank" class="tool-btn secondary" style="font-size:12px; padding:6px 12px; display:inline-block;">⚡ Gamma</a>
+            </td>
+          </tr>
+          <tr>
+            <td class="time-cell">2:00 – 7:00</td>
+            <td><span class="who-badge stu">Students</span></td>
+            <td>Generate a <strong>5-slide presentation</strong>. Once it appears, explore: change a colour, edit a heading, swap an image. Make at least <strong>two edits</strong> to personalise it. This is to show that AI gives a starting point — you are still in control.</td>
+            <td>Canva / Gamma</td>
+          </tr>
+          <tr>
+            <td class="time-cell">7:00 – 9:00</td>
+            <td><span class="who-badge both">Both</span></td>
+            <td>Turn your screen to a neighbour. Look at their presentation and give <strong>one compliment</strong> and <strong>one suggestion</strong>. Swap back and consider the feedback.</td>
+            <td>Peer Review</td>
+          </tr>
+          <tr>
+            <td class="time-cell">9:00 – 10:00</td>
+            <td><span class="who-badge both">Both</span></td>
+            <td><strong>Class discussion:</strong> What surprised you most? Would you use this for a real assignment? What would you still need to do before submitting? Facilitator: take 2–3 answers.</td>
+            <td>Full Group</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Tips -->
+    <div class="info-box tip-box">
+      <span class="info-icon">💡</span>
+      <div>
+        <strong>Facilitator Tips:</strong>
+        <ul style="margin-top:6px; padding-left:18px; font-size:13.5px; line-height:1.7;">
+          <li>Have the Canva AI page fully loaded before the session — don't wait for it to load during the demo.</li>
+          <li>If Canva is slow, switch to Gamma.app which is faster for generation.</li>
+          <li>Remind students: AI creates a <em>starting point</em>. They still need to review, fact-check, and personalise the content.</li>
+          <li>If students don't have a topic, suggest: their most recent lecture subject, their home town, or a hobby.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="text-align:right; margin-top:24px;">
+      <button onclick="switchTab('mod2', document.querySelectorAll('.tab-btn')[2])" class="tool-btn" style="background:var(--gold); color:var(--navy);">Next: Module 2 – Prompting ›</button>
+    </div>
+
+  </div><!-- /mod1 -->
+
+
+  <!-- ══════════════════════════════════════════════
+       MODULE 2 – PROMPTING
+  ═══════════════════════════════════════════════ -->
+  <div id="mod2" class="tab-panel">
+
+    <div class="mod-banner teal" data-emoji="✍️">
+      <div>
+        <div class="mod-num">Module 2 of 5</div>
+        <h1>Writing Effective Prompts</h1>
+        <span class="mod-duration">⏱ 15 minutes</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-teal">🎯</div>
+        <div><h2>What Students Will Learn</h2></div>
+      </div>
+      <p>A good prompt is like a clear instruction to a very capable assistant. Students will learn the <strong>P-R-C-E Framework</strong> — a simple four-step method to write prompts that get far better results from any AI tool. The difference between a weak and strong prompt can mean the difference between a vague answer and a perfectly tailored response.</p>
+    </div>
+
+    <!-- PRCE Framework -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-teal">🧩</div>
+        <div><h2>The P-R-C-E Framework</h2></div>
+      </div>
+      <div class="prce-grid">
+        <div class="prce-letter">P</div>
+        <div class="prce-name">Purpose</div>
+        <div class="prce-desc">Tell the AI exactly what you want it to <em>do</em> — write, summarise, explain, rewrite, compare, generate.</div>
+        <div class="prce-letter">R</div>
+        <div class="prce-name">Role</div>
+        <div class="prce-desc">Give the AI a role: <em>"Act as a university tutor"</em> or <em>"Act as a grammar coach"</em> — this shapes the tone and level of the response.</div>
+        <div class="prce-letter">C</div>
+        <div class="prce-name">Context</div>
+        <div class="prce-desc">Provide background: your course, your year level, the assignment topic, the audience for your writing.</div>
+        <div class="prce-letter">E</div>
+        <div class="prce-name">Example / Format</div>
+        <div class="prce-desc">Specify the format: bullet points, 200 words, academic tone, a table, numbered list, etc.</div>
+      </div>
+    </div>
+
+    <!-- Compare prompts -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-red">⚖️</div>
+        <div><h2>Weak vs Strong Prompt Examples</h2></div>
+      </div>
+      <p style="margin-bottom:14px;">See how adding Purpose, Role, Context, and Format transforms a vague question into a powerful prompt.</p>
+
+      <div class="compare-grid">
+        <div class="weak-box">
+          <div class="cmp-label" style="color:var(--red);">❌ Weak Prompt</div>
+          "Tell me about climate change."
+        </div>
+        <div class="strong-box">
+          <div class="cmp-label" style="color:var(--green);">✅ Strong Prompt</div>
+          "You are a first-year university tutor. Explain 3 key causes of climate change in simple language using bullet points. Each point should be no more than 2 sentences. I am a first-year Environmental Science student."
+        </div>
+      </div>
+
+      <div class="compare-grid" style="margin-top:12px;">
+        <div class="weak-box">
+          <div class="cmp-label" style="color:var(--red);">❌ Weak Prompt</div>
+          "Fix my essay."
+        </div>
+        <div class="strong-box">
+          <div class="cmp-label" style="color:var(--green);">✅ Strong Prompt</div>
+          "Act as an academic writing coach. Review the paragraph below and improve the grammar and academic tone. Keep the meaning exactly the same and keep it under 100 words. I am a first-year Business student."
+        </div>
+      </div>
+    </div>
+
+    <!-- Open Tools -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-teal">🔗</div>
+        <div><h2>Open Your AI Tool</h2></div>
+      </div>
+      <div class="tool-buttons">
+        <a href="https://chatgpt.com" target="_blank" class="tool-btn">🤖 Open ChatGPT</a>
+        <a href="https://gemini.google.com" target="_blank" class="tool-btn secondary">✨ Open Google Gemini</a>
+      </div>
+    </div>
+
+    <!-- Step by Step -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-teal">📋</div>
+        <div><h2>Step-by-Step Activity</h2></div>
+      </div>
+      <table class="step-table">
+        <thead>
+          <tr><th style="width:90px">Time</th><th style="width:70px">Who</th><th>What to Do</th><th style="width:160px">Tool</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="time-cell">0:00 – 3:00</td>
+            <td><span class="who-badge fac">Facilitator</span></td>
+            <td>Explain the P-R-C-E framework using the table above. Show the weak vs strong prompt examples on the projector. Run both prompts live in ChatGPT and show the class how the responses differ.</td>
+            <td><a href="https://chatgpt.com" target="_blank" class="tool-btn" style="font-size:12px; padding:6px 12px;">🤖 ChatGPT</a></td>
+          </tr>
+          <tr>
+            <td class="time-cell">3:00 – 8:00</td>
+            <td><span class="who-badge stu">Students</span></td>
+            <td>Write a prompt for <strong>a topic from your current course</strong> using P-R-C-E. Copy one of the templates below, fill in the blanks, and test it in ChatGPT or Gemini. Read the response carefully.</td>
+            <td>
+              <a href="https://chatgpt.com" target="_blank" class="tool-btn" style="font-size:12px; padding:6px 12px; display:block; margin-bottom:4px;">🤖 ChatGPT</a>
+              <a href="https://gemini.google.com" target="_blank" class="tool-btn secondary" style="font-size:12px; padding:6px 12px; display:block;">✨ Gemini</a>
+            </td>
+          </tr>
+          <tr>
+            <td class="time-cell">8:00 – 14:00</td>
+            <td><span class="who-badge stu">Students</span></td>
+            <td>Now write a <strong>second prompt</strong> for an upcoming assignment. Refine your prompt at least once — change the format or add more context — and compare both responses. Note which is better and why.</td>
+            <td>ChatGPT / Gemini</td>
+          </tr>
+          <tr>
+            <td class="time-cell">14:00 – 15:00</td>
+            <td><span class="who-badge both">Both</span></td>
+            <td>2–3 students share their best prompt with the group. Facilitator: briefly explain what made each prompt work well.</td>
+            <td>Full Group</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Ready-to-use prompt templates -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-gold">📋</div>
+        <div><h2>Ready-to-Use Prompt Templates</h2></div>
+      </div>
+      <p style="margin-bottom:14px;">Click the copy button, paste into ChatGPT or Gemini, then fill in the <strong>[brackets]</strong>.</p>
+
+      <div class="prompt-label">Template 1 — Explain a concept</div>
+      <div class="prompt-box">
+        You are a university tutor for first-year students. Explain [TOPIC] in simple language using 3 bullet points. Each bullet should be no longer than 2 sentences. I am studying [YOUR COURSE NAME].
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+      </div>
+
+      <div class="prompt-label" style="margin-top:14px;">Template 2 — Summarise content</div>
+      <div class="prompt-box">
+        Act as an academic study assistant. Summarise the key ideas in the text below into 5 clear bullet points. Use simple language suitable for a first-year university student. [PASTE YOUR TEXT HERE]
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+      </div>
+
+      <div class="prompt-label" style="margin-top:14px;">Template 3 — Improve writing</div>
+      <div class="prompt-box">
+        Act as an academic writing coach. Improve the grammar and academic tone of the paragraph below. Do not change the meaning. Keep the response under 150 words. I am writing a [SUBJECT NAME] assignment at university. [PASTE YOUR PARAGRAPH]
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+      </div>
+    </div>
+
+    <div style="text-align:right; margin-top:24px;">
+      <button onclick="switchTab('mod3', document.querySelectorAll('.tab-btn')[3])" class="tool-btn" style="background:var(--gold); color:var(--navy);">Next: Module 3 – Summarising ›</button>
+    </div>
+
+  </div><!-- /mod2 -->
+
+
+  <!-- ══════════════════════════════════════════════
+       MODULE 3 – SUMMARISING
+  ═══════════════════════════════════════════════ -->
+  <div id="mod3" class="tab-panel">
+
+    <div class="mod-banner gold" data-emoji="📄">
+      <div>
+        <div class="mod-num">Module 3 of 5</div>
+        <h1>Summarising Lecture Notes &amp; Readings</h1>
+        <span class="mod-duration">⏱ 10 minutes</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-gold">🎯</div>
+        <div><h2>What Students Will Learn</h2></div>
+      </div>
+      <p>Reading long lecture notes and textbook chapters takes a lot of time. Students will learn to use AI to turn dense content into short, clear summaries they can use for revision — and even generate their own study quizzes. This is one of the most practical time-saving skills in this entire workshop.</p>
+      <div class="info-box green-box" style="margin-top:16px;">
+        <span class="info-icon">✅</span>
+        <p>By the end of this module, students will be able to paste any block of text into ChatGPT or Gemini and receive a clean, readable summary in under 30 seconds.</p>
+      </div>
+    </div>
+
+    <!-- Facilitator: Sample Text Ready -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-gold">🎤</div>
+        <div><h2>Facilitator: Sample Text for the Demo</h2></div>
+      </div>
+      <p style="margin-bottom:14px;">Use this paragraph for your live demo. It is a realistic piece of academic-style text that students can relate to.</p>
+      <div class="topic-ready">
+        <div class="tr-label">📌 Copy this text → Paste into ChatGPT or Gemini for the demo</div>
+        <div class="tr-topic" style="font-size:14px; line-height:1.6; font-weight:400; margin-top:8px;">
+          "Globalisation refers to the process by which businesses, cultures, and governments around the world have become increasingly interconnected and interdependent. This process has been accelerated by advances in technology, particularly the internet and digital communication, which allow information, goods, and services to cross national boundaries with ease. Economically, globalisation has created opportunities for countries to specialise in industries where they have a competitive advantage, leading to increased trade and economic growth. However, critics argue that globalisation has also widened the gap between rich and poor nations, contributed to the exploitation of low-wage workers in developing countries, and led to the homogenisation of cultures. Understanding both the benefits and drawbacks of globalisation is essential for students of economics, sociology, and international relations."
+        </div>
+        <button class="copy-topic-btn" onclick="copyText('Globalisation refers to the process by which businesses, cultures, and governments around the world have become increasingly interconnected and interdependent. This process has been accelerated by advances in technology, particularly the internet and digital communication, which allow information, goods, and services to cross national boundaries with ease. Economically, globalisation has created opportunities for countries to specialise in industries where they have a competitive advantage, leading to increased trade and economic growth. However, critics argue that globalisation has also widened the gap between rich and poor nations, contributed to the exploitation of low-wage workers in developing countries, and led to the homogenisation of cultures. Understanding both the benefits and drawbacks of globalisation is essential for students of economics, sociology, and international relations.', this)">📋 Copy Sample Text</button>
+      </div>
+    </div>
+
+    <!-- Open Tools -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-gold">🔗</div>
+        <div><h2>Open Your AI Tool</h2></div>
+      </div>
+      <div class="tool-buttons">
+        <a href="https://chatgpt.com" target="_blank" class="tool-btn">🤖 Open ChatGPT</a>
+        <a href="https://gemini.google.com" target="_blank" class="tool-btn secondary">✨ Open Google Gemini</a>
+      </div>
+    </div>
+
+    <!-- Step by Step -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-gold">📋</div>
+        <div><h2>Step-by-Step Activity</h2></div>
+      </div>
+      <table class="step-table">
+        <thead>
+          <tr><th style="width:90px">Time</th><th style="width:70px">Who</th><th>What to Do</th><th style="width:160px">Tool</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="time-cell">0:00 – 2:00</td>
+            <td><span class="who-badge fac">Facilitator</span></td>
+            <td>Copy the sample text (Globalisation paragraph above). Open ChatGPT on the projector. Paste the text with the Prompt 1 below. Show the class the bullet-point summary that appears.</td>
+            <td><a href="https://chatgpt.com" target="_blank" class="tool-btn" style="font-size:12px; padding:6px 12px;">🤖 ChatGPT</a></td>
+          </tr>
+          <tr>
+            <td class="time-cell">2:00 – 6:00</td>
+            <td><span class="who-badge stu">Students</span></td>
+            <td>Paste a paragraph from your own lecture notes, or use the provided sample text. Use <strong>Prompt 1</strong> below to generate a 5-bullet summary. Read it carefully — is the AI's summary accurate?</td>
+            <td>ChatGPT / Gemini</td>
+          </tr>
+          <tr>
+            <td class="time-cell">6:00 – 9:00</td>
+            <td><span class="who-badge stu">Students</span></td>
+            <td>Now try <strong>Prompt 2</strong> — ask the AI to turn the same text into a short study quiz with 3 questions and answers. This is a great study tool before exams!</td>
+            <td>ChatGPT / Gemini</td>
+          </tr>
+          <tr>
+            <td class="time-cell">9:00 – 10:00</td>
+            <td><span class="who-badge both">Both</span></td>
+            <td><strong>Class debrief:</strong> Is the AI summary accurate? Did it miss anything important? What would you change? Facilitator: highlight the importance of always checking AI output against the original source.</td>
+            <td>Full Group</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Prompts -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-gold">📋</div>
+        <div><h2>Prompts to Use</h2></div>
+      </div>
+      <p style="margin-bottom:14px;">Copy these prompts, then paste your text at the end where it says [PASTE YOUR TEXT].</p>
+
+      <div class="prompt-label">Prompt 1 — Bullet-Point Summary</div>
+      <div class="prompt-box">
+        Summarise the text below into 5 clear bullet points. Use simple language suitable for a first-year university student. Each bullet should be one sentence only.
+
+[PASTE YOUR TEXT HERE]
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+      </div>
+
+      <div class="prompt-label" style="margin-top:16px;">Prompt 2 — Study Quiz</div>
+      <div class="prompt-box">
+        Read the text below and create a study quiz with 3 short-answer questions based on the key ideas. Provide a model answer for each question. Keep each answer under 2 sentences.
+
+[PASTE YOUR TEXT HERE]
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+      </div>
+
+      <div class="prompt-label" style="margin-top:16px;">Prompt 3 — Revision Paragraph</div>
+      <div class="prompt-box">
+        Turn the following lecture notes into a short revision paragraph I can read before an exam. Maximum 80 words. Use clear, simple language.
+
+[PASTE YOUR TEXT HERE]
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+      </div>
+    </div>
+
+    <div style="text-align:right; margin-top:24px;">
+      <button onclick="switchTab('mod4', document.querySelectorAll('.tab-btn')[4])" class="tool-btn" style="background:var(--gold); color:var(--navy);">Next: Module 4 – Improving Assignments ›</button>
+    </div>
+
+  </div><!-- /mod3 -->
+
+
+  <!-- ══════════════════════════════════════════════
+       MODULE 4 – IMPROVING ASSIGNMENTS
+  ═══════════════════════════════════════════════ -->
+  <div id="mod4" class="tab-panel">
+
+    <div class="mod-banner red" data-emoji="📝">
+      <div>
+        <div class="mod-num">Module 4 of 5</div>
+        <h1>Improving Assignments with AI</h1>
+        <span class="mod-duration">⏱ 12 minutes</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-red">🎯</div>
+        <div><h2>What Students Will Learn</h2></div>
+      </div>
+      <p>Students will use AI as a <strong>writing coach</strong> — improving grammar, clarity, and academic tone in their own writing, without having the AI write the assignment for them. The key principle: <strong>AI improves your work, it does not replace it.</strong> Students will submit writing that is still their own voice, just cleaner and clearer.</p>
+    </div>
+
+    <!-- Academic Integrity -->
+    <div class="info-box warn-box">
+      <span class="info-icon">⚠️</span>
+      <div>
+        <strong>Academic Integrity — Read This First</strong>
+        <p style="margin-top:6px;">Using AI to write your assignment for you is academic misconduct. Using AI to improve your own writing — checking grammar, tone, and clarity — is a legitimate study skill. <strong>Always follow your institution's AI use policy and declare AI use if required by your lecturer.</strong></p>
+      </div>
+    </div>
+
+    <!-- Facilitator: Sample Paragraph -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-gold">🎤</div>
+        <div><h2>Facilitator: Sample Student Paragraph for the Demo</h2></div>
+      </div>
+      <p style="margin-bottom:14px;">This is a deliberately weak paragraph — poor grammar, informal tone, unclear sentences — typical of a first-year student's first draft.</p>
+      <div class="topic-ready">
+        <div class="tr-label">📌 Copy this weak paragraph → Paste into ChatGPT or Gemini with the prompt below</div>
+        <div class="tr-topic" style="font-size:14px; line-height:1.6; font-weight:400; margin-top:8px;">
+          "climate change is a big problem and lots of people are worried about it. The temperature of the earth is going up and this is because of things like cars and factories putting bad gases in the air. If we don't do something soon then there will be bad effects on animals and people. The government should make rules to stop this from happening and everyone needs to do there part."
+        </div>
+        <button class="copy-topic-btn" onclick="copyText('climate change is a big problem and lots of people are worried about it. The temperature of the earth is going up and this is because of things like cars and factories putting bad gases in the air. If we don\'t do something soon then there will be bad effects on animals and people. The government should make rules to stop this from happening and everyone needs to do there part.', this)">📋 Copy Sample Paragraph</button>
+      </div>
+    </div>
+
+    <!-- Open Tools -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-red">🔗</div>
+        <div><h2>Open Your AI Tool</h2></div>
+      </div>
+      <div class="tool-buttons">
+        <a href="https://chatgpt.com" target="_blank" class="tool-btn">🤖 Open ChatGPT</a>
+        <a href="https://gemini.google.com" target="_blank" class="tool-btn secondary">✨ Open Google Gemini</a>
+      </div>
+    </div>
+
+    <!-- Step by Step -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-red">📋</div>
+        <div><h2>Step-by-Step Activity</h2></div>
+      </div>
+      <table class="step-table">
+        <thead>
+          <tr><th style="width:90px">Time</th><th style="width:70px">Who</th><th>What to Do</th><th style="width:160px">Tool</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="time-cell">0:00 – 2:00</td>
+            <td><span class="who-badge fac">Facilitator</span></td>
+            <td>Explain the difference: <em>"AI writes for me"</em> (not allowed) vs. <em>"AI improves my writing"</em> (a skill). Read the Academic Integrity note above to the class. Then paste the sample weak paragraph with Prompt 1 into ChatGPT on the projector and show the improved version.</td>
+            <td>Discussion</td>
+          </tr>
+          <tr>
+            <td class="time-cell">2:00 – 8:00</td>
+            <td><span class="who-badge stu">Students</span></td>
+            <td>Paste a paragraph from your own work (a previous assignment, a draft, or any piece of writing). Use <strong>Prompt 1</strong> below. Read the AI's improved version carefully. Accept the changes you agree with, and ignore or rewrite the parts you don't.</td>
+            <td>ChatGPT / Gemini</td>
+          </tr>
+          <tr>
+            <td class="time-cell">8:00 – 11:00</td>
+            <td><span class="who-badge stu">Students</span></td>
+            <td>Rewrite the final version in your own words — combining the AI's improvements with your own edits. The goal is a paragraph that sounds like you, but cleaner and more academic. Try <strong>Prompt 2</strong> if you want the AI to explain each change it made.</td>
+            <td>ChatGPT / Gemini</td>
+          </tr>
+          <tr>
+            <td class="time-cell">11:00 – 12:00</td>
+            <td><span class="who-badge both">Both</span></td>
+            <td>One volunteer reads their original paragraph, then their improved version. Class: what changed? Does it still sound like the student? Facilitator: reinforce that the student's ideas and argument must remain their own.</td>
+            <td>Full Group</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Prompts -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-gold">📋</div>
+        <div><h2>Prompts to Use</h2></div>
+      </div>
+
+      <div class="prompt-label">Prompt 1 — Improve Grammar &amp; Academic Tone</div>
+      <div class="prompt-box">
+        Act as an academic writing coach. Improve the grammar and academic tone of the paragraph below. Do not change the meaning or add new ideas. Keep the improved version under the same word count.
+
+[PASTE YOUR PARAGRAPH HERE]
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+      </div>
+
+      <div class="prompt-label" style="margin-top:16px;">Prompt 2 — Explain Each Change</div>
+      <div class="prompt-box">
+        Improve the grammar and clarity of the paragraph below, then list each change you made and briefly explain why. I am a first-year university student writing a [SUBJECT] assignment.
+
+[PASTE YOUR PARAGRAPH HERE]
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+      </div>
+
+      <div class="prompt-label" style="margin-top:16px;">Prompt 3 — Check for Errors Only</div>
+      <div class="prompt-box">
+        Review the paragraph below for grammar and spelling errors only. List each error, show the correction, and give a one-sentence explanation. Do not rewrite the entire paragraph.
+
+[PASTE YOUR PARAGRAPH HERE]
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+      </div>
+    </div>
+
+    <div style="text-align:right; margin-top:24px;">
+      <button onclick="switchTab('mod5', document.querySelectorAll('.tab-btn')[5])" class="tool-btn" style="background:var(--gold); color:var(--navy);">Next: Module 5 – Getting Started ›</button>
+    </div>
+
+  </div><!-- /mod4 -->
+
+
+  <!-- ══════════════════════════════════════════════
+       MODULE 5 – GETTING STARTED
+  ═══════════════════════════════════════════════ -->
+  <div id="mod5" class="tab-panel">
+
+    <div class="mod-banner purple" data-emoji="🚀">
+      <div>
+        <div class="mod-num">Module 5 of 5</div>
+        <h1>Getting Started on Assignments</h1>
+        <span class="mod-duration">⏱ 10 minutes</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-blue">🎯</div>
+        <div><h2>What Students Will Learn</h2></div>
+      </div>
+      <p>Starting an assignment is often the hardest part. A blank page can feel overwhelming. Students will learn to use AI to <strong>break down assignment questions</strong>, <strong>brainstorm ideas</strong>, and <strong>build a working outline</strong> — so they always have a clear direction before they write a single word.</p>
+      <div class="info-box green-box" style="margin-top:16px;">
+        <span class="info-icon">✅</span>
+        <p>By the end of this module, students will have a complete outline for a real (or practice) assignment, created in under 5 minutes using AI as a thinking partner.</p>
+      </div>
+    </div>
+
+    <!-- 3 Steps -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-blue">🧩</div>
+        <div><h2>The 3-Step Starting Method</h2></div>
+      </div>
+      <div class="three-steps">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4>Understand the Question</h4>
+          <p>Ask AI to explain in simple terms what the assignment question is actually asking you to do.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4>Brainstorm Ideas</h4>
+          <p>Ask AI to generate 5 key ideas, arguments, or angles you could explore in your answer.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4>Create an Outline</h4>
+          <p>Ask AI to build a basic structure — intro, 3 body paragraphs, conclusion — so you know exactly what to write.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Facilitator: Sample Question -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-gold">🎤</div>
+        <div><h2>Facilitator: Sample Assignment Question for the Demo</h2></div>
+      </div>
+      <p style="margin-bottom:14px;">Use this question for your live demonstration. It is a typical first-year assignment question that works across multiple disciplines.</p>
+      <div class="topic-ready">
+        <div class="tr-label">📌 Paste this question into ChatGPT or Gemini with each of the 3 prompts below</div>
+        <div class="tr-topic" style="font-size:15px; font-style:italic; font-weight:500; margin-top:8px;">
+          "Discuss the main causes and effects of climate change, and evaluate at least two strategies that governments can implement to address this issue."
+        </div>
+        <div class="tr-note" style="margin-top:8px;">This question is broad enough for any first-year student to engage with, regardless of their course.</div>
+        <button class="copy-topic-btn" onclick="copyText('Discuss the main causes and effects of climate change, and evaluate at least two strategies that governments can implement to address this issue.', this)">📋 Copy Assignment Question</button>
+      </div>
+    </div>
+
+    <!-- Open Tools -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-blue">🔗</div>
+        <div><h2>Open Your AI Tool</h2></div>
+      </div>
+      <div class="tool-buttons">
+        <a href="https://chatgpt.com" target="_blank" class="tool-btn">🤖 Open ChatGPT</a>
+        <a href="https://gemini.google.com" target="_blank" class="tool-btn secondary">✨ Open Google Gemini</a>
+      </div>
+    </div>
+
+    <!-- Step by Step -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-blue">📋</div>
+        <div><h2>Step-by-Step Activity</h2></div>
+      </div>
+      <table class="step-table">
+        <thead>
+          <tr><th style="width:90px">Time</th><th style="width:70px">Who</th><th>What to Do</th><th style="width:160px">Tool</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="time-cell">0:00 – 2:00</td>
+            <td><span class="who-badge fac">Facilitator</span></td>
+            <td>Open ChatGPT on the projector. Paste the sample assignment question. Run all three prompts below in sequence — live, in front of the class. Narrate each step: "First we understand the question, then brainstorm, then build an outline."</td>
+            <td><a href="https://chatgpt.com" target="_blank" class="tool-btn" style="font-size:12px; padding:6px 12px;">🤖 ChatGPT</a></td>
+          </tr>
+          <tr>
+            <td class="time-cell">2:00 – 7:00</td>
+            <td><span class="who-badge stu">Students</span></td>
+            <td>Use a real assignment question from one of your current courses (or use the sample question above). Follow all 3 steps: paste your question with Prompt 1, then Prompt 2, then Prompt 3. You should finish with a complete outline.</td>
+            <td>ChatGPT / Gemini</td>
+          </tr>
+          <tr>
+            <td class="time-cell">7:00 – 9:00</td>
+            <td><span class="who-badge stu">Students</span></td>
+            <td>Review the AI-generated outline. <strong>Add at least one idea of your own</strong> that the AI did not suggest. This is critical thinking — your perspective matters and AI cannot replace it.</td>
+            <td>Your Notes</td>
+          </tr>
+          <tr>
+            <td class="time-cell">9:00 – 10:00</td>
+            <td><span class="who-badge both">Both</span></td>
+            <td><strong>Class reflection:</strong> Did the AI understand the question correctly? Was the outline useful? What would you add or change? Facilitator: emphasise that an outline is a starting point — students still need to research, write, and think.</td>
+            <td>Full Group</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Prompts -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-gold">📋</div>
+        <div><h2>Prompts — Use All Three in Order</h2></div>
+      </div>
+
+      <div class="prompt-label">Step 1 — Understand the Question</div>
+      <div class="prompt-box">
+        I am a first-year university student. Explain what the following assignment question is asking me to do. Break it down into simple steps. What are the key things I need to address in my answer?
+
+[PASTE YOUR ASSIGNMENT QUESTION HERE]
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+      </div>
+
+      <div class="prompt-label" style="margin-top:16px;">Step 2 — Brainstorm Ideas</div>
+      <div class="prompt-box">
+        I am writing a first-year university assignment. Give me 5 key ideas, arguments, or points I could use to answer the following question. Present them as a numbered list with one sentence of explanation each.
+
+[PASTE YOUR ASSIGNMENT QUESTION HERE]
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+      </div>
+
+      <div class="prompt-label" style="margin-top:16px;">Step 3 — Build an Outline</div>
+      <div class="prompt-box">
+        Create a basic assignment outline for the following question. Include: an introduction (what I will argue), 3 body paragraphs (each with a main point and 2 supporting ideas), and a conclusion (summary and final thought). Keep it clear and simple.
+
+[PASTE YOUR ASSIGNMENT QUESTION HERE]
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+      </div>
+    </div>
+
+    <!-- WRAP UP -->
+    <div class="card" style="background: linear-gradient(135deg, var(--navy), var(--mid)); color:white; border:none;">
+      <div style="text-align:center; padding: 10px 0;">
+        <div style="font-size:32px; margin-bottom:12px;">🎉</div>
+        <h2 style="color:var(--gold); font-size:22px; margin-bottom:14px;">Workshop Complete — Key Takeaways</h2>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; text-align:left; margin-top:18px;">
+          <div style="background:rgba(255,255,255,.10); border-radius:10px; padding:16px;">
+            <div style="font-size:22px;">⚡</div>
+            <p style="font-size:13.5px; margin-top:8px; line-height:1.55; opacity:.9;">AI saves time — use it to work smarter, not just faster.</p>
+          </div>
+          <div style="background:rgba(255,255,255,.10); border-radius:10px; padding:16px;">
+            <div style="font-size:22px;">🎯</div>
+            <p style="font-size:13.5px; margin-top:8px; line-height:1.55; opacity:.9;">A better prompt always gives a better result. Practise P-R-C-E.</p>
+          </div>
+          <div style="background:rgba(255,255,255,.10); border-radius:10px; padding:16px;">
+            <div style="font-size:22px;">🔍</div>
+            <p style="font-size:13.5px; margin-top:8px; line-height:1.55; opacity:.9;">AI is a starting point — always review, check, and add your own thinking.</p>
+          </div>
+          <div style="background:rgba(255,255,255,.10); border-radius:10px; padding:16px;">
+            <div style="font-size:22px;">✍️</div>
+            <p style="font-size:13.5px; margin-top:8px; line-height:1.55; opacity:.9;">Use AI to improve your voice, not to replace it.</p>
+          </div>
+          <div style="background:rgba(255,255,255,.10); border-radius:10px; padding:16px;">
+            <div style="font-size:22px;">🌱</div>
+            <p style="font-size:13.5px; margin-top:8px; line-height:1.55; opacity:.9;">Stay curious — AI tools evolve fast. So should your skills.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:20px;">
+      <button onclick="switchTab('overview', document.querySelectorAll('.tab-btn')[0])" class="tool-btn" style="background:var(--muted); color:white;">← Back to Overview</button>
+    </div>
+
+  </div><!-- /mod5 -->
+
+</div><!-- /main -->
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function copyPrompt(btn) {
+  const box = btn.closest('.prompt-box');
+  const text = box.childNodes[0].textContent.trim();
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+function copyText(text, btn) {
+  navigator.clipboard.writeText(text).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = '✅ Copied!';
+    setTimeout(() => { btn.textContent = orig; }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>
